@@ -1,7 +1,7 @@
 ---
 name: nota-fiscal
-description: Registra na despensa as compras de uma nota fiscal ou cupom (NFC-e), a partir da foto, do link do QR Code ou de prints. Use when the person sends a receipt photo, a receipt link or screenshots of a receipt.
-version: 0.1.0
+description: Registra na despensa as compras de uma nota fiscal ou cupom (NFC-e), a partir da foto, do link do QR Code ou de prints. Use ALWAYS when the person sends a photo, link or screenshots of a receipt, also when you cannot see images, because a script reads the QR code from the file.
+version: 0.1.1
 platforms: [linux]
 metadata:
   hermes:
@@ -15,6 +15,8 @@ metadata:
 Turns a Brazilian receipt (NFC-e) into one purchase in HomeManager. Talk to the person in Brazilian Portuguese, in short messages. Uses the tools of the `homemanager` MCP server; if they are missing, say so and stop.
 
 ## 1. Try the QR code
+
+Do this first, before looking at the picture. It only needs the file, so it works even if you have no vision tool. Never ask the person to type the items before trying it.
 
 Run the script with the photo's path (from `[Image attached at: <path>]` or `image_url: <path>`) or with the link the person sent:
 
@@ -38,6 +40,8 @@ Message for `captcha`, with the `url` from the result:
 > 2. Se preferir, mande os prints dos itens.
 > 3. Ou eu tento ler da foto.
 > <url>
+
+If you cannot see images (no vision in this model and no `vision_analyze`), offer only option 1, and say that options 2 and 3 need vision to be configured. With `no_qr`, ask for the photo again as a file ("Arquivo"), closer to the QR code.
 
 When the person pastes the address of the page, run the script on it. If it returns `captcha` again, that link does not work from here: ask for the prints. Do not retry.
 
