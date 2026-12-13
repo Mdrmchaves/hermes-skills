@@ -1,0 +1,10 @@
+__pycache__/
+.venv/
+# Real receipts never go into git.
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.pdf
+*.html
+.env
