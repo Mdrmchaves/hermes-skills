@@ -1,7 +1,8 @@
 ---
 name: nota-fiscal
-description: Registra na despensa as compras de uma nota fiscal ou cupom (NFC-e), a partir da foto, do link do QR Code ou de prints. Use ALWAYS when the person sends a photo, link or screenshots of a receipt, also when you cannot see images, because a script reads the QR code from the file.
-version: 0.1.1
+# Hermes shows the model only the first 60 characters.
+description: Use for receipts (nota fiscal) and ANY photo you cannot see
+version: 0.1.2
 platforms: [linux]
 metadata:
   hermes:
@@ -16,7 +17,9 @@ Turns a Brazilian receipt (NFC-e) into one purchase in HomeManager. Talk to the 
 
 ## 1. Try the QR code
 
-Do this first, before looking at the picture. It only needs the file, so it works even if you have no vision tool. Never ask the person to type the items before trying it.
+Do this first. It only needs the file, so it works even if you have no vision tool. Never ask the person to type the items before trying it.
+
+If you cannot see the picture, you do not know whether it is a receipt, and the script is how you find out. Any status other than `no_qr` means it is one: go on. With `no_qr`, and nothing in the message or the conversation saying it is a receipt, do not assume it is: say you cannot see images and ask what it is.
 
 Run the script with the photo's path (from `[Image attached at: <path>]` or `image_url: <path>`) or with the link the person sent:
 
@@ -41,7 +44,7 @@ Message for `captcha`, with the `url` from the result:
 > 3. Ou eu tento ler da foto.
 > <url>
 
-If you cannot see images (no vision in this model and no `vision_analyze`), offer only option 1, and say that options 2 and 3 need vision to be configured. With `no_qr`, ask for the photo again as a file ("Arquivo"), closer to the QR code.
+If you cannot see images (no vision in this model and no `vision_analyze`), offer only option 1, and say that options 2 and 3 need vision to be configured. With `no_qr` on something the person said is a receipt, ask for the photo again as a file ("Arquivo"), closer to the QR code.
 
 When the person pastes the address of the page, run the script on it. If it returns `captcha` again, that link does not work from here: ask for the prints. Do not retry.
 
