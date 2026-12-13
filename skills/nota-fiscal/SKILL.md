@@ -83,6 +83,8 @@ Never repeat, store or send to a tool a CPF, a card number or payment details, e
 
 ## Setup
 
+The skill ships `scripts/read_receipt.py` and `scripts/requirements.txt`. Hermes only installs files named like this, so keep this line.
+
 Once per machine. Needs a Python 3.10+ with `venv`; if the system one lacks it, use the one in `~/.hermes/tools/python-*/bin/python3`.
 
 ```bash
